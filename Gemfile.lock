@@ -46,20 +46,20 @@ GEM
       builder
       minitest (>= 5.0, < 7)
       ruby-progressbar
-    padded_cell (0.4.0-aarch64-linux-gnu)
-      minitest (~> 6.0)
-    padded_cell (0.4.0-aarch64-linux-musl)
-      minitest (~> 6.0)
-    padded_cell (0.4.0-amd64-freebsd-15)
-      minitest (~> 6.0)
-    padded_cell (0.4.0-arm64-darwin)
-      minitest (~> 6.0)
-    padded_cell (0.4.0-x86_64-darwin)
-      minitest (~> 6.0)
-    padded_cell (0.4.0-x86_64-linux-gnu)
-      minitest (~> 6.0)
-    padded_cell (0.4.0-x86_64-linux-musl)
-      minitest (~> 6.0)
+    padded_cell (0.6.0-aarch64-linux-gnu)
+      minitest (~> 6.1)
+    padded_cell (0.6.0-aarch64-linux-musl)
+      minitest (~> 6.1)
+    padded_cell (0.6.0-amd64-freebsd-15)
+      minitest (~> 6.1)
+    padded_cell (0.6.0-arm64-darwin)
+      minitest (~> 6.1)
+    padded_cell (0.6.0-x86_64-darwin)
+      minitest (~> 6.1)
+    padded_cell (0.6.0-x86_64-linux-gnu)
+      minitest (~> 6.1)
+    padded_cell (0.6.0-x86_64-linux-musl)
+      minitest (~> 6.1)
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
@@ -100,7 +100,7 @@ DEPENDENCIES
   debug
   minitest (~> 6.0)
   minitest-reporters
-  padded_cell (~> 0.2)
+  padded_cell (~> 0.6)
   rake
   state_machines-async!
 
