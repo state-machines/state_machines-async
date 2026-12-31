@@ -24,7 +24,7 @@ Gem::Specification.new do |spec|
 
   spec.add_dependency 'async', '>= 2.25.0'
   spec.add_dependency 'concurrent-ruby', '>= 1.3.5'
-  spec.add_dependency 'state_machines', '>= 0.302.0'
+  spec.add_dependency 'state_machines', '>= 0.307.0'
 
   spec.add_development_dependency 'bundler'
   spec.add_development_dependency 'minitest', '~> 6.0'
