@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'test_helper'
+require 'delegate'
 
 class AsyncAssertionsTest < StateMachinesTest
   class Shuttle
@@ -48,6 +49,21 @@ class AsyncAssertionsTest < StateMachinesTest
     assert_sm_has_async(@shuttle, %i[hatch])
     assert_assertion_fails(/these don't: \[:state\]/) { assert_sm_has_async(@shuttle, %i[state hatch]) }
     assert_assertion_fails(/these have async enabled: \[:hatch\]/) { assert_sm_all_sync(@shuttle) }
+  end
+
+  def test_modes_of_a_delegator
+    shuttle = SimpleDelegator.new(@shuttle)
+
+    assert_sm_sync_mode(shuttle, :state)
+    assert_sm_async_mode(shuttle, :hatch)
+    assert_sm_has_async(shuttle)
+    assert_sm_has_async(shuttle, %i[hatch])
+    assert_assertion_fails(/these have async enabled: \[:hatch\]/) { assert_sm_all_sync(shuttle) }
+  end
+
+  def test_mode_of_an_unknown_machine
+    error = assert_raises(ArgumentError) { assert_sm_async_mode(@shuttle, :missing) }
+    assert_match(/No state machine 'missing' found/, error.message)
   end
 
   def test_async_methods

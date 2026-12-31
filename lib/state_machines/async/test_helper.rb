@@ -34,10 +34,7 @@ module StateMachines
       #   assert_sm_sync_mode(user)                           # Uses default :state machine
       #   assert_sm_sync_mode(user, :status)                  # Uses :status machine
       def assert_sm_sync_mode(object, machine_name = :state, message = nil)
-        machine = object.class.state_machines[machine_name]
-        raise ArgumentError, "No state machine '#{machine_name}' found" unless machine
-
-        async_enabled = machine.async_mode_enabled?
+        async_enabled = _sm_find_machine(object, machine_name).async_mode_enabled?
         default_message = "Expected state machine '#{machine_name}' to be in sync mode, but async mode is enabled"
 
         _sm_refute(async_enabled, message || default_message)
@@ -75,7 +72,7 @@ module StateMachines
       def assert_sm_all_sync(object, message = nil)
         async_machines = []
 
-        object.class.state_machines.each do |name, machine|
+        _sm_machines(object).each do |name, machine|
           async_machines << name if machine.async_mode_enabled?
         end
 
@@ -99,10 +96,7 @@ module StateMachines
       #   assert_sm_async_mode(drone)                         # Uses default :state machine
       #   assert_sm_async_mode(drone, :teleporter_status)     # Uses :teleporter_status machine
       def assert_sm_async_mode(object, machine_name = :state, message = nil)
-        machine = object.class.state_machines[machine_name]
-        raise ArgumentError, "No state machine '#{machine_name}' found" unless machine
-
-        async_enabled = machine.async_mode_enabled?
+        async_enabled = _sm_find_machine(object, machine_name).async_mode_enabled?
         default_message = "Expected state machine '#{machine_name}' to have async mode enabled, but it's in sync mode"
 
         _sm_assert(async_enabled, message || default_message)
@@ -142,7 +136,7 @@ module StateMachines
         if machine_names
           # Check specific machines
           non_async_machines = machine_names.reject do |name|
-            machine = object.class.state_machines[name]
+            machine = _sm_machines(object)[name]
             machine&.async_mode_enabled?
           end
 
@@ -151,7 +145,7 @@ module StateMachines
           _sm_assert_empty(non_async_machines, message || default_message)
         else
           # Check that at least one machine has async
-          async_machines = object.class.state_machines.select do |_name, machine|
+          async_machines = _sm_machines(object).select do |_name, machine|
             machine.async_mode_enabled?
           end
 
